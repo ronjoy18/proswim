@@ -12,6 +12,7 @@ class User(AbstractUser):
     class Role(models.TextChoices):
         CLIENT = "CLIENT", _("Client")
         COACH = "COACH", _("Coach")
+        STAFF="STAFF",_("proswim staff")
         ADMIN = "ADMIN", _("Administrator")
 
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
@@ -31,14 +32,14 @@ class User(AbstractUser):
 
 class CoachProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="coach_profile")
-    license_number = models.CharField(max_length=64, unique=True, blank=True, null=True)
+    coach_number = models.CharField(max_length=64, unique=True, blank=True, null=True)
     is_verified = models.BooleanField(default=True)
     profile_picture = models.ImageField(upload_to="coaches/avatars/", blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
-        if not self.license_number:
-            self.license_number = f"COACH-{self.user.username[:6].upper()}-{uuid.uuid4().hex[:4].upper()}"
+        if not self.coach_number:
+            self.coach_number = f"COACH-{self.user.username[:6].upper()}-{uuid.uuid4().hex[:4].upper()}"
         super().save(*args, **kwargs)
 
     def __str__(self):
