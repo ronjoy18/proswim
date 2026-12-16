@@ -77,7 +77,7 @@ class SessionLoginAPIView(views.APIView):
             return Response({"detail": "Invalid authentication credentials."}, status=status.HTTP_401_UNAUTHORIZED)
 
         if request.data.get("portal") == "public" and user.is_internal():
-            return Response({"detail": "Staff/Admin users must log in through the management portal."}, status=status.HTTP_403_FORBIDDEN)
+            return Response({"detail": "This account is not allowed as a regular"}, status=status.HTTP_403_FORBIDDEN)
 
         login(request, user)
         return Response({

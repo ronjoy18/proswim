@@ -12,7 +12,7 @@ class Migration(migrations.Migration):
     operations = [
         migrations.RenameField(
             model_name='coachprofile',
-            old_name='license_number',
+            old_name='coach_number',
             new_name='coach_number',
         ),
         migrations.AlterField(

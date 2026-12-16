@@ -33,7 +33,7 @@ class CoachProfileAdmin(admin.ModelAdmin):
         "user__first_name",
         "user__last_name",
         "user__email",
-        "license_number",
+        "coach_number",
         
     ]
     actions = ["verify_coaches_and_notify"]
@@ -50,7 +50,7 @@ class CoachProfileAdmin(admin.ModelAdmin):
                 subject="coach profile verified",
                 message=(
                     f"Dear coach {coach.user.last_name},\n\n"
-                    f"Our administrative review team has verified your credentials and license.\n"
+                    f"Our administrative review team has verified your credentials and coach number.\n"
                     f"Your profile is now active.\n\n"
                     f"proswimGlobal Review Board"
                 ),

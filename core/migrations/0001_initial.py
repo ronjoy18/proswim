@@ -74,7 +74,7 @@ class Migration(migrations.Migration):
             name='CoachProfile',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('license_number', models.CharField(blank=True, max_length=64, null=True, unique=True)),
+                ('coach_number', models.CharField(blank=True, max_length=64, null=True, unique=True)),
                 ('is_verified', models.BooleanField(default=True)),
                 ('profile_picture', models.ImageField(blank=True, null=True, upload_to='coaches/avatars/')),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
